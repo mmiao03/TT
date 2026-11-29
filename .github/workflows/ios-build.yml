@@ -23,7 +23,7 @@ jobs:
         run: npm install -g pnpm
 
       - name: 安装项目依赖
-        run: pnpm install
+        run: pnpm install --no-frozen-lockfile
 
       - name: 安装签名证书
         env:
