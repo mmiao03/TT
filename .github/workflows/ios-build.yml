@@ -22,6 +22,14 @@ jobs:
         run: pnpm install
       - name: 初始化 iOS 工程
         run: pnpm tauri ios init
+      - name: 查看生成的文件
+        run: |
+          echo "=== src-tauri 下的目录 ==="
+          ls -la src-tauri/ 2>/dev/null
+          echo "=== gen 目录 ==="
+          ls -la src-tauri/gen/ 2>/dev/null || echo "gen目录不存在"
+          echo "=== 所有 xcodeproj ==="
+          find . -name "*.xcodeproj" -not -path "*/DerivedData/*" 2>/dev/null
       - name: 禁用代码签名
         run: |
           PROJ=$(find src-tauri/gen/apple -name "project.pbxproj" | head -1)
