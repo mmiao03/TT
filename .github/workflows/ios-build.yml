@@ -30,14 +30,9 @@ jobs:
           sed -i '' 's/PROVISIONING_PROFILE_SPECIFIER = [^;]*;/PROVISIONING_PROFILE_SPECIFIER = "";/g' "$PROJ"
           sed -i '' 's/CODE_SIGNING_REQUIRED = YES;/CODE_SIGNING_REQUIRED = NO;/g' "$PROJ"
           sed -i '' 's/CODE_SIGNING_ALLOWED = YES;/CODE_SIGNING_ALLOWED = NO;/g' "$PROJ"
+          sed -i '' '/CODE_SIGN_ENTITLEMENTS/d' "$PROJ"
       - name: 编译 iOS
-        run: |
-          pnpm tauri ios build -- \
-            -configuration Release \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            PROVISIONING_PROFILE_SPECIFIER=""
+        run: pnpm tauri ios build
       - name: 打包成 IPA
         run: |
           APP=$(find ~/Library/Developer/Xcode/DerivedData \
