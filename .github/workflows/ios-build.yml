@@ -50,7 +50,7 @@ jobs:
           openssl pkcs12 -export -in p12-work/cert.pem -inkey p12-work/key.pem -out certificate-normalized.p12 -passout env:P12_PASSWORD
 
           echo "===== 导入重新封装的证书 ====="
-          security import certificate-normalized.p12 -k build.keychain -P "$P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security import certificate-normalized.p12 -f pkcs12 -t agg -k build.keychain -P "$P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
 
           echo "===== 清理临时证书文件 ====="
           rm -rf p12-work certificate-normalized.p12
