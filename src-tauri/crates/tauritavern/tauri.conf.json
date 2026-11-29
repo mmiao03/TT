@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "TauriTavern",
   "version": "2.5.0",
-  "identifier": "com.tauritavern.client",
+  "identifier": "app.moonstone1543.yew4866",
   "build": {
     "beforeBuildCommand": {
       "script": "node scripts/tauri-before-build.mjs",
