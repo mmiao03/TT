@@ -1,44 +1,42 @@
 name: Build iOS IPA
-
 on:
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: macos-latest
     timeout-minutes: 90
-
     steps:
       - name: 拉取代码
         uses: actions/checkout@v4
-
       - name: 安装 Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-ios
-
       - name: 安装 Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-
       - name: 安装 pnpm
         run: npm install -g pnpm
-
       - name: 安装项目依赖
         run: pnpm install
-
       - name: 初始化 iOS 工程
         run: pnpm tauri ios init
-
+      - name: 禁用代码签名
+        run: |
+          PROJ=src-tauri/gen/apple/tauritavern.xcodeproj/project.pbxproj
+          sed -i '' 's/CODE_SIGN_IDENTITY = "[^"]*";/CODE_SIGN_IDENTITY = "";/g' "$PROJ"
+          sed -i '' 's/PROVISIONING_PROFILE_SPECIFIER = [^;]*;/PROVISIONING_PROFILE_SPECIFIER = "";/g' "$PROJ"
+          sed -i '' 's/CODE_SIGNING_REQUIRED = YES;/CODE_SIGNING_REQUIRED = NO;/g' "$PROJ"
+          sed -i '' 's/CODE_SIGNING_ALLOWED = YES;/CODE_SIGNING_ALLOWED = NO;/g' "$PROJ"
       - name: 编译 iOS
         run: |
           pnpm tauri ios build -- \
             -configuration Release \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO
-
+            CODE_SIGNING_ALLOWED=NO \
+            PROVISIONING_PROFILE_SPECIFIER=""
       - name: 打包成 IPA
         run: |
           APP=$(find ~/Library/Developer/Xcode/DerivedData \
@@ -47,7 +45,6 @@ jobs:
           mkdir -p Payload
           cp -r "$APP" Payload/
           zip -r TauriTavern.ipa Payload/
-
       - name: 上传 IPA
         uses: actions/upload-artifact@v4
         with:
