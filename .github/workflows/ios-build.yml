@@ -68,10 +68,16 @@ jobs:
           echo "描述文件 UUID: $UUID"
 
       - name: 初始化 iOS 工程
+        env:
+          APPLE_DEVELOPMENT_TEAM: 9A95GK84FJ
         run: pnpm tauri ios init
 
       - name: 编译 iOS
-        continue-on-error: true
+        env:
+          APPLE_DEVELOPMENT_TEAM: 9A95GK84FJ
+          IOS_CERTIFICATE: ${{ secrets.IOS_P12_BASE64 }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
+          IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILEPROVISION_BASE64 }}
         run: pnpm tauri ios build
 
       - name: 打包并签名 IPA
