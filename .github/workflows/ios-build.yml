@@ -24,7 +24,8 @@ jobs:
         run: pnpm tauri ios init
       - name: 禁用代码签名
         run: |
-          PROJ=src-tauri/gen/apple/tauritavern.xcodeproj/project.pbxproj
+          PROJ=$(find src-tauri/gen/apple -name "project.pbxproj" | head -1)
+          echo "找到项目文件: $PROJ"
           sed -i '' 's/CODE_SIGN_IDENTITY = "[^"]*";/CODE_SIGN_IDENTITY = "";/g' "$PROJ"
           sed -i '' 's/PROVISIONING_PROFILE_SPECIFIER = [^;]*;/PROVISIONING_PROFILE_SPECIFIER = "";/g' "$PROJ"
           sed -i '' 's/CODE_SIGNING_REQUIRED = YES;/CODE_SIGNING_REQUIRED = NO;/g' "$PROJ"
