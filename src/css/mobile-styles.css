@@ -220,9 +220,10 @@
 
     #top-settings-holder,
     #top-bar {
-        position: fixed;
-        width: 100vw;
-        width: 100dvw;
+       position: fixed;
+       width: 100vw;
+       width: 100dvw;
+       padding-top: var(--tt-safe-area-extra-top, 0px);
     }
 
     #bg1 {
