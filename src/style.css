@@ -6841,3 +6841,23 @@ button:where(.fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands, .right_m
     outline: 1px solid var(--interactable-outline-color);
     outline-offset: -1px;
 }
+src/style.css
+/* 安全区滑块样式 */
+.tt-safe-area-slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.tt-safe-area-slider {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+}
+.tt-safe-area-value {
+    min-width: 3.5em;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--SmartThemeBodyColor);
+    font-size: 0.9em;
+}
