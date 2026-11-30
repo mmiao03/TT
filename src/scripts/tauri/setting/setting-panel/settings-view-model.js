@@ -9,6 +9,7 @@ import {
 } from '../../../../tauri-bridge.js';
 import { getActiveIosPolicyCapabilities } from '../../../tauritavern/ios-policy.js';
 import { isOledBackgroundEnabled } from '../oled-background.js';
+import { getSafeAreaExtraTop, getSafeAreaExtraBottom } from '../safe-area-offset.js';
 import { createDataRootState, createTauriTavernSettingsState } from './settings-state.js';
 
 /**
