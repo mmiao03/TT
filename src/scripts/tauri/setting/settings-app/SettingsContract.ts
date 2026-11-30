@@ -175,7 +175,7 @@ export function createSettingsDraft(values: SettingsValues): SettingsDraft {
         },
         avatarPersonaOriginalImagesEnabled: values.avatarPersonaOriginalImagesEnabled,
         oledBackgroundEnabled: values.oledBackgroundEnabled,
-        afeAreaExtraTop: values.safeAreaExtraTop,
+        safeAreaExtraTop: values.safeAreaExtraTop,
         safeAreaExtraBottom: values.safeAreaExtraBottom,
         dynamicTheme: {
             themeEnabled: values.dynamicTheme.themeEnabled,
