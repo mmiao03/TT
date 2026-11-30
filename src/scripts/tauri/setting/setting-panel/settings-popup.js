@@ -11,6 +11,7 @@ import { buildTauriTavernSettingsUpdate } from './settings-patch.js';
 import { applyTauriTavernSettingsUpdateEffects } from './settings-effects.js';
 import { callTauriTavernPanelPopup, createTauriTavernPanelPopup } from '../panel-popup.js';
 import { setOledBackgroundEnabled } from '../oled-background.js';
+import { setSafeAreaExtraTop, setSafeAreaExtraBottom } from '../safe-area-offset.js';
 import { buildThumbnailUrl } from '../../../../tauri/main/context/asset-path-helpers.js';
 
 const SETTINGS_STYLE_ID = 'tauritavern-settings-style';
@@ -553,6 +554,22 @@ export async function openTauriTavernSettingsPopup() {
                         } catch (error) {
                             console.warn('Could not save OLED background setting:', error);
                             toastr.warning(translate('Could not save OLED background setting.'));
+                        }
+                    }
+                    
+                    if (draft.safeAreaExtraTop !== stored.safeAreaExtraTop) {
+                        try {
+                            setSafeAreaExtraTop(draft.safeAreaExtraTop);
+                        } catch (error) {
+                            console.warn('Could not save safe area top setting:', error);
+                        }
+                    }
+                    
+                    if (draft.safeAreaExtraBottom !== stored.safeAreaExtraBottom) {
+                        try {
+                            setSafeAreaExtraBottom(draft.safeAreaExtraBottom);
+                        } catch (error) {
+                            console.warn('Could not save safe area bottom setting:', error);
                         }
                     }
                     return true;
