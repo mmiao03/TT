@@ -125,6 +125,8 @@
     --tt-inset-left: env(safe-area-inset-left, 0px);
     --tt-inset-bottom: env(safe-area-inset-bottom, 0px);
     --tt-viewport-bottom-inset: var(--tt-inset-bottom);
+    --tt-safe-area-extra-top: 0px;
+    --tt-safe-area-extra-bottom: 0px;
 
     /*styles for the color picker*/
     --tool-cool-color-picker-btn-bg: transparent;
