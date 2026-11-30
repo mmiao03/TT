@@ -383,6 +383,37 @@ function SettingsApp({
                         onChange={checked => controller.updateDraft('oledBackgroundEnabled', checked)}
                     />
                 </SettingRow>
+                <SettingRow label={tr('Safe Area Extra Top (px)')}>
+                    <div className="tt-safe-area-slider-row">
+                        <input
+                            className="text_pole tt-settings-input tt-safe-area-slider"
+                            type="range"
+                            min="-50"
+                            max="150"
+                            step="1"
+                            value={draft.safeAreaExtraTop}
+                            aria-label={tr('Safe Area Extra Top')}
+                            onChange={event => controller.updateDraft('safeAreaExtraTop', Number(event.target.value))}
+                        />
+                        <span className="tt-safe-area-value">{draft.safeAreaExtraTop}px</span>
+                    </div>
+                </SettingRow>
+
+                <SettingRow label={tr('Safe Area Extra Bottom (px)')}>
+                    <div className="tt-safe-area-slider-row">
+                        <input
+                            className="text_pole tt-settings-input tt-safe-area-slider"
+                            type="range"
+                            min="-50"
+                            max="150"
+                            step="1"
+                            value={draft.safeAreaExtraBottom}
+                            aria-label={tr('Safe Area Extra Bottom')}
+                            onChange={event => controller.updateDraft('safeAreaExtraBottom', Number(event.target.value))}
+                        />
+                        <span className="tt-safe-area-value">{draft.safeAreaExtraBottom}px</span>
+                    </div>
+                </SettingRow>
 
                 <SettingsAppearanceSection
                     theme={draft.dynamicTheme}
