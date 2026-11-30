@@ -54,6 +54,8 @@ export type SettingsValues = {
     };
     allowKeysExposure: boolean;
     avatarPersonaOriginalImagesEnabled: boolean;
+    safeAreaExtraTop: number;
+    safeAreaExtraBottom: number;
     oledBackgroundEnabled: boolean;
     dynamicTheme: {
         themeEnabled: boolean;
@@ -123,6 +125,8 @@ export type SettingsDraft = {
         bypass: string;
     };
     avatarPersonaOriginalImagesEnabled: boolean;
+    safeAreaExtraTop: number;
+    safeAreaExtraBottom: number;
     oledBackgroundEnabled: boolean;
     dynamicTheme: {
         themeEnabled: boolean;
@@ -171,6 +175,8 @@ export function createSettingsDraft(values: SettingsValues): SettingsDraft {
         },
         avatarPersonaOriginalImagesEnabled: values.avatarPersonaOriginalImagesEnabled,
         oledBackgroundEnabled: values.oledBackgroundEnabled,
+        afeAreaExtraTop: values.safeAreaExtraTop,
+        safeAreaExtraBottom: values.safeAreaExtraBottom,
         dynamicTheme: {
             themeEnabled: values.dynamicTheme.themeEnabled,
             dayTheme: values.dynamicTheme.dayTheme,
