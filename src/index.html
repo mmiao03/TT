@@ -22,14 +22,14 @@
         }
     </script>
     <script>
-    try {
-        const top = localStorage.getItem('tauritavern:safe_area_top');
-        const bottom = localStorage.getItem('tauritavern:safe_area_bottom');
-        if (top) document.documentElement.style.setProperty('--tt-safe-area-extra-top', top + 'px');
-        if (bottom) document.documentElement.style.setProperty('--tt-safe-area-extra-bottom', bottom + 'px');
-    } catch (error) {
-        console.warn('Could not restore safe area setting:', error);
-    }
+       try {
+          const top = localStorage.getItem('tauritavern:safe_area_top');
+          const bottom = localStorage.getItem('tauritavern:safe_area_bottom');
+          if (top) document.documentElement.style.setProperty('--tt-safe-area-extra-top', top + 'px');
+          if (bottom) document.documentElement.style.setProperty('--tt-safe-area-extra-bottom', bottom + 'px');
+      } catch (error) {
+          console.warn('Could not restore safe area setting:', error);
+      }
     </script>
     <style>
         /* Put critical CSS here. The rest should go in stylesheets. */
