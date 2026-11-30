@@ -223,7 +223,7 @@
        position: fixed;
        width: 100vw;
        width: 100dvw;
-       padding-top: var(--tt-safe-area-extra-top, 0px);
+       top: calc(-1 * var(--tt-safe-area-extra-top, 0px));
     }
 
     #bg1 {
@@ -240,12 +240,12 @@
         max-width: 100dvw;
         left: 0 !important;
         resize: none !important;
-        top: var(--topBarBlockSize);
+        top: calc(var(--topBarBlockSize) - var(--tt-safe-area-extra-top, 0px));
     }
 
     #sheld {
-        height: calc(var(--doc-height) - var(--topBarBlockSize));
-        max-height: calc(var(--doc-height) - var(--topBarBlockSize));
+        height: calc(var(--doc-height) - var(--topBarBlockSize) + var(--tt-safe-area-extra-top, 0px) + var(--tt-safe-area-extra-bottom, 0px));
+        max-height: calc(var(--doc-height) - var(--topBarBlockSize) + var(--tt-safe-area-extra-top, 0px) + var(--tt-safe-area-extra-bottom, 0px));
         overflow-y: hidden;
     }
 
@@ -278,6 +278,7 @@
 
     #character_popup,
     #send_form {
+        padding-bottom: var(--tt-safe-area-extra-bottom, 0px);
         border: 1px solid var(--SmartThemeBorderColor);
         backdrop-filter: blur(calc(var(--SmartThemeBlurStrength) * 2));
         max-width: 100vw;
