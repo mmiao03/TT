@@ -69,6 +69,8 @@ export async function loadTauriTavernSettingsViewModel() {
         values: {
             ...createTauriTavernSettingsState(settings),
             oledBackgroundEnabled: isOledBackgroundEnabled(),
+            safeAreaExtraTop: getSafeAreaExtraTop(),
+            safeAreaExtraBottom: getSafeAreaExtraBottom(),
         },
     };
 }
